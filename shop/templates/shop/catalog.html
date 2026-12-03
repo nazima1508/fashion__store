@@ -1,0 +1,64 @@
+
+{% extends 'shop/base.html' %}
+
+{% block title %}Каталог | Fashion Store{% endblock %}
+
+{% block content %}
+<section class="catalog">
+    <h1>Каталог товаров</h1>
+
+    <div class="catalog-controls">
+        <input
+            type="text"
+            id="search"
+            placeholder="Поиск товаров..."
+        >
+
+        <select id="category-filter">
+            <option value="all">Все категории</option>
+            <option value="clothes">Одежда</option>
+            <option value="shoes">Обувь</option>
+            <option value="accessories">Аксессуары</option>
+        </select>
+
+        <select id="sort-filter">
+            <option value="default">Сначала обычные</option>
+            <option value="ascending">Сначала дешевле</option>
+            <option value="descending">Сначала дороже</option>
+        </select>
+    </div>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="product-card"
+             data-name="{{ product.name|lower }}"
+             data-category="{{ product.category }}"
+             data-price="{{ product.price }}">
+
+            {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <div class="product-info">
+            <h3>
+    <a href="{% url 'product_detail' product.id %}">
+        {{ product.name }}
+    </a>
+</h3>
+                <p>{{ product.description }}</p>
+                <p class="price">{{ product.price }} сом</p>
+
+                <button class="add-to-cart"
+                    data-id="{{ product.id }}"
+                    data-name="{{ product.name }}"
+                    data-price="{{ product.price }}">
+                    В корзину
+                </button>
+            </div>
+        </div>
+        {% empty %}
+            <p>Пока товаров нет.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

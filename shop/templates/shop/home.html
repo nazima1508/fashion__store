@@ -1,0 +1,92 @@
+
+{% extends 'shop/base.html' %}
+
+{% block title %}Главная | Fashion Store{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Fashion Store</h1>
+    <p>Одежда, обувь и аксессуары для вашего стиля</p>
+    <a href="{% url 'catalog' %}" class="main-button">
+        Перейти в каталог →
+    </a>
+</section>
+
+<section class="advantages">
+    <h2>Почему выбирают нас?</h2>
+
+    <div class="advantages-list">
+
+        <div class="advantage-card">
+            <div class="advantage-icon">♧</div>
+            <div>
+                <h3>Большой выбор</h3>
+                <p>Одежда, обувь и аксессуары в одном магазине.</p>
+            </div>
+        </div>
+
+        <div class="advantage-card">
+            <div class="advantage-icon">🛍</div>
+            <div>
+                <h3>Удобная корзина</h3>
+                <p>Добавляйте товары и управляйте своими покупками.</p>
+            </div>
+        </div>
+
+        <div class="advantage-card">
+            <div class="advantage-icon">✓</div>
+            <div>
+                <h3>Простое оформление</h3>
+                <p>Оформляйте заказ всего за несколько шагов.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="popular-products">
+    <h2>Популярные товары</h2>
+    <p class="popular-subtitle">
+        Подберите что-нибудь для своего стиля
+    </p>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <div class="product-info">
+                <h3>
+                    <a href="{% url 'product_detail' product.id %}">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <p>{{ product.description }}</p>
+                <p class="price">{{ product.price }} сом</p>
+
+                <button class="add-to-cart"
+                    data-id="{{ product.id }}"
+                    data-name="{{ product.name }}"
+                    data-price="{{ product.price }}">
+                    В корзину
+                </button>
+            </div>
+        </div>
+        {% empty %}
+        <p>Пока товаров нет.</p>
+        {% endfor %}
+    </div>
+
+    <div class="popular-button">
+        <a href="{% url 'catalog' %}" class="main-button">
+            Смотреть весь каталог →
+        </a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }} | Fashion Store{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+
+    <div class="product-detail-image">
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        {% else %}
+            <p>Изображение отсутствует</p>
+        {% endif %}
+    </div>
+
+    <div class="product-detail-info">
+        <h1>{{ product.name }}</h1>
+
+        <p class="detail-category">
+            Категория: {{ product.get_category_display }}
+        </p>
+
+        <p>{{ product.description }}</p>
+
+        <h2>{{ product.price }} сом</h2>
+
+        <button
+            class="add-to-cart"
+            data-id="{{ product.id }}"
+            data-name="{{ product.name }}"
+            data-price="{{ product.price }}">
+            В корзину
+        </button>
+
+        <p>
+            <a href="{% url 'catalog' %}">Вернуться в каталог</a>
+        </p>
+    </div>
+
+</section>
+{% endblock %}

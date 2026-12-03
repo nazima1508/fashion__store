@@ -1,0 +1,42 @@
+
+{% extends 'shop/base.html' %}
+
+{% block title %}Корзина | Fashion Store{% endblock %}
+
+{% block content %}
+<section class="cart-page">
+
+    <div class="cart-heading">
+        <h1>Корзина покупок</h1>
+        <p>Ваши выбранные товары</p>
+    </div>
+
+    <div class="cart-container">
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="cart-total">
+            <div class="total-info">
+                <span>Общая сумма:</span>
+                <h2><span id="total">0</span> сом</h2>
+            </div>
+
+            <div class="cart-actions">
+                <a href="{% url 'catalog' %}" class="continue-shopping">
+                    ← Продолжить покупки
+                </a>
+
+                <button onclick="clearCart()" class="clear-cart">
+                    Очистить корзину
+                </button>
+
+                <a href="{% url 'checkout' %}" class="checkout-button">
+                    Оформить заказ →
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

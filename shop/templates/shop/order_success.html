@@ -1,0 +1,17 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Заказ оформлен | Fashion Store{% endblock %}
+
+{% block content %}
+<section class="catalog">
+    <div class="success-message">
+        <h1>Спасибо за заказ!</h1>
+        <p>Ваш заказ успешно оформлен.</p>
+        <p>Мы свяжемся с вами для подтверждения заказа.</p>
+
+        <a href="{% url 'catalog' %}" class="main-button">
+            Вернуться в каталог
+        </a>
+    </div>
+</section>
+{% endblock %}
